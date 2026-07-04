@@ -1,0 +1,4 @@
+interface:
+  display_name: "维护胶囊"
+  short_description: "生成、审计并刷新目标导向的仓库维护胶囊，防止漂移与过度约束"
+  default_prompt: "Use $maintenance-capsule to inspect this repository and create or audit its minimal maintenance capsule."
