@@ -4,6 +4,13 @@
 
 它帮助新的 Agent 在换窗口、换模型或换环境后，快速恢复项目目标、关键边界和验收方式；同时避免用厚重规则冻结实现。
 
+## 和 minimal-skill 的关系
+
+- `minimal-skill` 负责识别复杂项目不可删除的核心关系：目标、边界、契约、证据和演化。
+- `maintenance-capsule` 负责把已经确认的项目核心保存到仓库本地，让新窗口、新模型或新维护者能恢复当前项目。
+
+一句话：**minimal-skill 找到项目内核，maintenance-capsule 把内核保存成可维护状态。**
+
 ## 为什么需要
 
 同一段提示词不能保证不同模型产生相同结果。稳定项目更可靠的方法是固定少量跨环境不变量：
@@ -29,6 +36,18 @@ AGENTS.md
 ```
 
 不会默认生成目录蓝图、Handoff、Changelog 或流程检查表。
+
+## 完整胶囊长什么样
+
+一个最小胶囊通常只包含：
+
+```text
+GOAL.md              项目目标、边界、验收证据和当前基准
+AGENTS.md            新 Agent 的少量仓库规则，指向 GOAL.md
+baseline artifact    只有在它能显著改善验收时才加入
+```
+
+示例见 [`examples/portfolio-site-capsule.md`](examples/portfolio-site-capsule.md)。它展示了一个个人网站仓库如何保存目标、数据来源、验收方式和自动同步边界，而不冻结 CSS、布局或实现细节。
 
 ## 安装
 
@@ -66,6 +85,14 @@ git clone https://github.com/xiaogege6697/maintenance-capsule-skill.git \
 - 用“改善 / 持平 / 退化 + 证据”比较版本，不使用无标尺数字评分。
 - 优先删除不改变未来决策的规则。
 - 不越过用户的覆盖、提交、推送、部署和删除边界。
+
+## 验收
+
+本仓库的行为样例在 [`evals/evals.json`](evals/evals.json)。重点覆盖：
+
+- 应触发：保存项目、跨窗口继续、仓库交接、胶囊刷新。
+- 不应触发：普通 bug 修复、只出现“固定”一词的视觉任务。
+- 核心质量：先检查真实仓库，不凭用户描述编造胶囊；审计时删除过度约束；刷新时替换旧事实而不是堆历史。
 
 完整执行规范见 [`SKILL.md`](SKILL.md)。
 
