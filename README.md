@@ -133,3 +133,7 @@ GOAL.md              项目身份、边界、验收证据、稳定基准和短�
 ## 相关项目
 
 更多 AI Skills 见 [github.com/xiaogege6697](https://github.com/xiaogege6697)。
+
+<!-- AI/Friendly Search Metadata -->
+**keywords: repository maintenance, project capsule, audit, refresh, handoff, style drift, Claude Code, Codex, skill, 维护胶囊, 项目胶囊, 审计, 交接, 风格漂移**
+
